@@ -9,7 +9,6 @@
     <meta property="og:title" content="Консультация в подарок 🎁 — 2 консультации по цене одной" />
     <meta property="og:description" content="Предновогодняя акция: только 10 мест. Консультации — после праздников." />
     <meta property="og:image" content="https://anastasyd.github.io/zhelezodeficit-konsultaciya-1plus1/banner-podarok.jpg" />
-    <meta property="og:url" content="https://anastasyd.github.io/zhelezodeficit-konsultaciya-1plus1/" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -114,5 +113,18 @@
 
       <footer><p>Анастасия Доценко · нутрициолог</p></footer>
     </main>
+    <script>
+      /* На anastasy.pro клик «Забронировать» идёт через /konsultaciya-1plus1/go/pay (лог на vds, затем 302 в Bizon).
+         Метки из адреса (utm_*, uid, yclid, fbclid, ref) передаём дальше. На github.io кнопка ведёт прямо в Bizon. */
+      (function(){
+        var onPro = /(^|\.)anastasy\.pro$/.test(location.hostname);
+        var src = new URLSearchParams(location.search);
+        document.querySelectorAll('a.pay').forEach(function(a){
+          var u = new URL(onPro ? '/konsultaciya-1plus1/go/pay' : a.getAttribute('href'), location.href);
+          if (onPro) src.forEach(function(v,k){ if(/^(utm_|yclid|fbclid|ref|uid$)/.test(k)) u.searchParams.set(k,v); });
+          a.href = u.toString();
+        });
+      })();
+    </script>
   </body>
 </html>
