@@ -7,8 +7,9 @@
   --muted: #8a8478;
   --olive: #b3122e;
   --olive-deep: #8a0c22;
-  --pine: #1c4634;
-  --pine-deep: #12301f;
+  --pine: #1a3b2d;
+  --pine-deep: #0f241b;
+  --camel: #b8875a;
   --gold: #b0853c;
   --gold-2: #d8b264;
   --line: rgba(44, 42, 36, .10);
@@ -126,7 +127,7 @@ h3 { font-weight: 800; font-size: clamp(1.3rem, 5vw, 1.7rem); text-transform: up
 .note strong { color: var(--body); }
 
 .hero__visual { position: relative; }
-.hero__visual img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+.hero__visual img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
 .stamp {
   position: absolute;
   left: 24px;
@@ -140,6 +141,15 @@ h3 { font-weight: 800; font-size: clamp(1.3rem, 5vw, 1.7rem); text-transform: up
 }
 .stamp span { display: block; font-size: .9rem; color: var(--muted); font-weight: 600; }
 .stamp strong { font-size: 1.35rem; font-weight: 800; color: var(--olive); }
+
+/* ---------- праздничная полоска и фото ---------- */
+.stripe {
+  height: 14px;
+  background: repeating-linear-gradient(135deg, var(--olive) 0 14px, #fbf3e8 14px 28px);
+}
+.banner { margin: 0; background: var(--pine); }
+.banner img { width: 100%; height: auto; max-width: 1280px; margin: 0 auto; }
+.final__photo { width: 100%; max-height: 620px; object-fit: cover; object-position: 50% 30%; }
 
 /* ---------- обращение ---------- */
 .letter { padding: 64px 0; background: var(--card); }
@@ -191,7 +201,7 @@ h3 { font-weight: 800; font-size: clamp(1.3rem, 5vw, 1.7rem); text-transform: up
 
 /* ---------- как это будет ---------- */
 .how { padding: 0 0 64px; background: var(--cream-2); }
-.how__image { width: 100%; max-height: 560px; object-fit: cover; object-position: 70% 20%; margin-bottom: 48px; }
+.how__image { width: 100%; max-height: 620px; object-fit: cover; object-position: 55% 25%; margin-bottom: 48px; }
 .steps { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; gap: 16px; }
 .steps li {
   counter-increment: s;
@@ -260,7 +270,9 @@ footer p { margin: 0; }
   .hero::before { top: auto; bottom: 30%; left: auto; right: 8%; }
   .pay { display: block; text-align: center; padding: 20px 22px; }
   .stamp { left: 16px; bottom: 16px; }
-  .how__image { max-height: 320px; margin-bottom: 36px; }
+  .how__image { height: 340px; max-height: none; margin-bottom: 36px; }
+  .final__photo { height: 340px; max-height: none; }
+  .hero__visual img { aspect-ratio: 4 / 5; height: auto; }
   .steps li { padding-left: 72px; }
 }
 @media (min-width: 861px) {
